@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Tabulary — Clean your data</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Tabulary home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>tabulary</span>
+      </a>
+      <span class="privacy-note"><span class="lock-icon" aria-hidden="true">◆</span> Your files stay on this server</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <span class="eyebrow"><span class="sparkle" aria-hidden="true">✦</span> A fresh start for your data</span>
+        <h1>Messy data,<br><span>meet clean data.</span></h1>
+        <p>Drop in a spreadsheet or data file. We’ll tidy it up, show you what changed, and get it ready to download.</p>
+      </section>
+
+      <section class="workspace" aria-label="Data cleaning tool">
+        <form id="clean-form">
+          <label class="drop-zone" id="drop-zone" for="file-input">
+            <input id="file-input" name="file" type="file" accept=".csv,.tsv,.json,.xls,.xlsx,.xlsm">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M16 21V5m0 0L9.5 11.5M16 5l6.5 6.5M6 20v5.5A1.5 1.5 0 0 0 7.5 27h17a1.5 1.5 0 0 0 1.5-1.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="drop-title" id="drop-title">Drop your file here</span>
+            <span class="drop-subtitle" id="drop-subtitle">or <span>browse files</span> from your device</span>
+            <span class="file-types">CSV · TSV · JSON · XLS · XLSX · XLSM <i>·</i> up to 25 MB</span>
+          </label>
+
+          <div class="options">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Choose what to tidy</h2>
+                <p>Pick the cleanup steps you want to apply.</p>
+              </div>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="checkbox" name="trim_whitespace" checked>
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="option-copy">
+                  <strong>Trim text</strong>
+                  <small>Remove extra spaces around text</small>
+                </span>
+                <span class="option-glyph" aria-hidden="true">↔</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="remove_duplicates" checked>
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="option-copy">
+                  <strong>Remove duplicates</strong>
+                  <small>Keep only unique rows</small>
+                </span>
+                <span class="option-glyph" aria-hidden="true">⧉</span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="normalize_columns">
+                <span class="checkbox-mark" aria-hidden="true"></span>
+                <span class="option-copy">
+                  <strong>Standardize headers</strong>
+                  <small>Use clean, consistent column names</small>
+                </span>
+                <span class="option-glyph" aria-hidden="true">Aa</span>
+              </label>
+              <label class="option-card select-card">
+                <span class="option-glyph" aria-hidden="true">∅</span>
+                <span class="option-copy">
+                  <strong>Missing values</strong>
+                  <small>Choose how to handle blank cells</small>
+                </span>
+                <select name="missing_strategy" aria-label="How to handle missing values">
+                  <option value="drop">Remove rows with blanks</option>
+                  <option value="fill">Fill with median / most common</option>
+                  <option value="keep">Leave blanks as they are</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="format-row">
+              <div>
+                <label for="output-format">Download as</label>
+                <span>Choose your cleaned file format</span>
+              </div>
+              <select id="output-format" name="output_format">
+                <option value="xlsx">Excel workbook (.xlsx)</option>
+                <option value="csv">CSV file (.csv)</option>
+              </select>
+            </div>
+
+            <button class="clean-button" id="clean-button" type="submit">
+              <span class="button-label">Clean my data</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <section class="results" id="results" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div class="section-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2 id="results-title">Looking good.</h2>
+                <p id="results-description">Here’s a preview of your cleaned data.</p>
+              </div>
+            </div>
+            <button class="download-button" id="download-button" type="button">
+              <span aria-hidden="true">↓</span> Download cleaned file
+            </button>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="preview-wrap">
+            <div class="preview-label"><span class="preview-dot"></span> CLEANED PREVIEW <span id="preview-count"></span></div>
+            <div class="table-scroll" id="table-scroll"></div>
+          </div>
+        </section>
+      </section>
+
+      <footer>
+        <span>Simple, thoughtful data cleanup.</span>
+        <span>Temporary downloads expire after one hour.</span>
+      </footer>
+    </main>
+  </body>
+</html>
